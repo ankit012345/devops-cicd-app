@@ -23,5 +23,17 @@ pipeline {
                 sh 'docker build -t devops-cicd-app:v2 .'
             }
         }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deploying Spring Boot application'
+
+                sh 'docker rm -f devops-cicd-v2 || true'
+
+                sh 'docker run -d --name devops-cicd-v2 --restart unless-stopped -p 8084:8080 devops-cicd-app:v2'
+
+                sh 'docker ps --filter name=devops-cicd-v2'
+            }
+        }
     }
 }
