@@ -12,14 +12,15 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Building Spring Boot application'
-                bat 'mvnw.cmd clean package -DskipTests'
+                sh 'chmod +x mvnw'
+                sh './mvnw clean package -DskipTests'
             }
         }
 
         stage('Docker Build') {
             steps {
                 echo 'Building Docker image'
-                bat 'docker build -t devops-cicd-app:v2 .'
+                sh 'docker build -t devops-cicd-app:v2 .'
             }
         }
     }
